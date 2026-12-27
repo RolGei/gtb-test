@@ -42,7 +42,7 @@ jobs:
             d=${d%/}
             if [ "$d" != "$newest" ]; then cp .github/test-alt.html "$d/index.html"; fi
           done
-          cp .github/test-alt.html _site/index.html
+          sed 's|\.\./test/|./test/|g' .github/test-alt.html > _site/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
