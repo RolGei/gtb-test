@@ -28,6 +28,21 @@ jobs:
             n="${z#gtb-}"; n="${n%.zip}"
             unzip -q "$z" -d "_site/$n"
           done
+      - name: Feste Testadresse
+        run: |
+          set -e
+          newest=$(ls -d _site/v2*/ 2>/dev/null | sort -V | tail -1)
+          newest=${newest%/}
+          test -f "$newest/index.html" || { echo "Keine Versionsordner gefunden"; exit 1; }
+          name=${newest##*/}
+          echo "Neuste Testversion: $name"
+          mkdir -p _site/test
+          sed "s/@@VERSION@@/$name/g" .github/test-neu.html > _site/test/index.html
+          for d in _site/v2*/; do
+            d=${d%/}
+            if [ "$d" != "$newest" ]; then cp .github/test-alt.html "$d/index.html"; fi
+          done
+          cp .github/test-alt.html _site/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
