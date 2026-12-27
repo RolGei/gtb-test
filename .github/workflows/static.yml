@@ -23,7 +23,11 @@ jobs:
           mkdir -p _site
           unzip -q gtb-test-pages.zip -d _site
           test -f _site/index.html
-          if [ -f gtb-v2104.zip ]; then unzip -q gtb-v2104.zip -d _site/v2104; fi
+          for z in gtb-v2*.zip; do
+            [ -e "$z" ] || continue
+            n="${z#gtb-}"; n="${n%.zip}"
+            unzip -q "$z" -d "_site/$n"
+          done
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
