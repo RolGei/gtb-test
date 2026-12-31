@@ -28,6 +28,11 @@ jobs:
             n="${z#gtb-}"; n="${n%.zip}"
             unzip -q "$z" -d "_site/$n"
           done
+      - name: Ostschweiz
+        run: |
+          mkdir -p _site/ostschweiz
+          unzip -q ostschweiz.zip -d _site/ostschweiz
+          test -f _site/ostschweiz/index.html
       - name: Feste Testadresse
         run: |
           set -e
